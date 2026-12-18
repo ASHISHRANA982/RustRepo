@@ -80,10 +80,13 @@ async fn run_download(
  num_threads: usize,
  state: Arc<DownloadState>,
 ) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+
  let client = reqwest::Client::builder()
- .user_agent(DEFAULT_USER_AGENT)
- .tcp_nodelay(true)
- .build()?;
+    .user_agent(DEFAULT_USER_AGENT)
+    .tcp_nodelay(true)
+    .build()
+    .map_err(|e| format!("HTTP Client Build Failed: {e:?}"))?;
+
  let check_resp = client
  .get(&url)
  .header(RANGE, "bytes=0-0")
